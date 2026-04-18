@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Caption - NeuroCaption AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0b0b0f;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-dark {
+            background: rgba(15, 15, 23, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .glass-dark-light {
+            background: rgba(30, 30, 46, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover:not(:disabled) {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-neon:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-red:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .drop-zone {
+            border: 2px dashed rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone.drag-over {
+            border-color: rgba(139, 92, 246, 0.8);
+            background: rgba(139, 92, 246, 0.1);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(34, 211, 238, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .animate-spin-slow {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-dark-light sticky top-0 z-50 border-b border-purple-500/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold gradient-text">NeuroCaption AI</h1>
+            <div class="flex gap-4">
+                <a href="/secure/user" class="nav-link text-gray-400 hover:text-purple-400">Dashboard</a>
+                <a href="/auth/logout" class="text-gray-400 hover:text-red-400 transition-colors">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-16">
+        <div class="max-w-3xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Generate Your Caption</h1>
+                <p class="text-gray-400 text-lg">Upload an image and let AI create the perfect Instagram caption</p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="glass-dark rounded-2xl p-8 neon-glow">
+                <form id="captionForm" action="/caption" method="POST" enctype="multipart/form-data">
+                    <!-- Drop Zone -->
+                    <div class="drop-zone rounded-xl p-12 text-center cursor-pointer mb-8" id="dropZone">
+                        <input type="file" id="imageInput" name="image" accept="image/*" required class="hidden">
+                        
+                        <div id="uploadPrompt" class="space-y-4">
+                            <div class="text-6xl animate-float">📸</div>
+                            <div>
+                                <p class="text-xl font-semibold text-gray-200 mb-2">Drop your image here</p>
+                                <p class="text-gray-400 text-sm">or click to browse your files</p>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-4">PNG, JPG, GIF • Max 5MB</p>
+                        </div>
+
+                        <div id="uploadProgress" class="hidden space-y-3">
+                            <div class="text-4xl">✓</div>
+                            <p id="fileName" class="text-gray-200"></p>
+                            <p id="fileSize" class="text-xs text-gray-400"></p>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="previewContainer" class="hidden mb-8">
+                        <label class="block text-sm font-semibold text-gray-300 mb-3">Preview</label>
+                        <div class="rounded-xl overflow-hidden glass-dark neon-glow h-64 md:h-96">
+                            <img id="imagePreview" src="" alt="Preview" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="space-y-3">
+                        <button type="submit" id="generateBtn" class="btn-neon w-full py-4 rounded-lg font-semibold text-white text-lg flex items-center justify-center gap-2" disabled>
+                            <span id="btnText">Generate Caption</span>
+                            <span id="btnSpinner" class="hidden animate-spin-slow">⚡</span>
+                        </button>
+                        <button type="button" id="resetBtn" class="w-full py-3 rounded-lg font-semibold text-gray-400 hover:text-purple-400 transition-colors hidden">
+                            Choose Another Image
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Info Section -->
+            <div class="mt-12 grid md:grid-cols-3 gap-6">
+                <div class="glass-dark p-6 rounded-lg text-center">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <p class="text-gray-400 text-sm">Lightning fast processing with advanced AI models</p>
+                </div>
+                <div class="glass-dark p-6 rounded-lg text-center">
+                    <div class="text-3xl mb-2">🎯</div>
+                    <p class="text-gray-400 text-sm">Perfectly crafted captions tailored to your image</p>
+                </div>
+                <div class="glass-dark p-6 rounded-lg text-center">
+                    <div class="text-3xl mb-2">💾</div>
+                    <p class="text-gray-400 text-sm">Auto-saved to your dashboard for easy access</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const imageInput = document.getElementById('imageInput');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const generateBtn = document.getElementById('generateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const captionForm = document.getElementById('captionForm');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+
+        // Click to upload
+        dropZone.addEventListener('click', () => imageInput.click());
+
+        // Handle file selection
+        imageInput.addEventListener('change', handleFileSelect);
+
+        // Drag over events
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-over');
+        });
+
+        // Drop event
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                imageInput.files = files;
+                handleFileSelect({ target: { files } });
+            }
+        });
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length === 0) return;
+
+            const file = files[0];
+
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file');
+                imageInput.value = '';
+                return;
+            }
+
+            // Validate file size (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size exceeds 5MB limit');
+                imageInput.value = '';
+                return;
+            }
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                uploadPrompt.classList.add('hidden');
+                uploadProgress.classList.remove('hidden');
+                fileName.textContent = file.name;
+                fileSize.textContent = `${(file.size / 1024).toFixed(1)} KB`;
+                previewContainer.classList.remove('hidden');
+                imagePreview.src = event.target.result;
+                generateBtn.disabled = false;
+                generateBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                resetBtn.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Reset button
+        resetBtn.addEventListener('click', () => {
+            imageInput.value = '';
+            uploadPrompt.classList.remove('hidden');
+            uploadProgress.classList.add('hidden');
+            previewContainer.classList.add('hidden');
+            generateBtn.disabled = true;
+            generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            resetBtn.classList.add('hidden');
+        });
+
+        // Form submission
+        captionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            generateBtn.disabled = true;
+            document.getElementById('btnText').textContent = 'Generating...';
+            document.getElementById('btnSpinner').classList.remove('hidden');
+            
+            captionForm.submit();
+        });
+    </script>
+</body>
+</html>

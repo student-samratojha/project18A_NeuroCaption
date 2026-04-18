@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NeuroCaption AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0b0f;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(34, 211, 238, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(15, 15, 23, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .glass-dark-light {
+            background: rgba(30, 30, 46, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-red:hover {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-green:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .sidebar-item {
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-item:hover {
+            transform: translateX(4px);
+        }
+
+        .sidebar-item.active {
+            background: rgba(139, 92, 246, 0.2);
+            border-left: 3px solid #8b5cf6;
+            padding-left: calc(1rem - 3px);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-deleted {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(34, 211, 238, 0.05) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            border-bottom: 2px solid transparent;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .tab-button:hover {
+            color: #8b5cf6;
+        }
+
+        .tab-button.active {
+            color: #8b5cf6;
+            border-bottom-color: #8b5cf6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-dark-light sticky top-0 z-50 border-b border-purple-500/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="text-2xl font-bold gradient-text">NeuroCaption AI</div>
+                <span class="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">Admin</span>
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a href="/secure/user" class="nav-link text-gray-400 hover:text-purple-400">User Dashboard</a>
+            </div>
+            <div class="flex gap-3">
+                <a href="/auth/logout" class="px-6 py-2 text-red-400 border border-red-500/50 rounded-lg transition-all hover:border-red-400 hover:text-red-300">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        <!-- Header -->
+        <div class="mb-12">
+            <h1 class="text-5xl font-bold mb-3 gradient-text">Admin Dashboard</h1>
+            <p class="text-gray-400 text-lg">Manage users, monitor captions, and view system activities</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="glass-dark stat-card rounded-2xl p-6 neon-glow">
+                <p class="text-gray-400 text-sm mb-2">Total Users</p>
+                <p class="text-4xl font-bold text-purple-300"><%= users.length %></p>
+            </div>
+            <div class="glass-dark stat-card rounded-2xl p-6 neon-glow">
+                <p class="text-gray-400 text-sm mb-2">Active Users</p>
+                <p class="text-4xl font-bold text-cyan-300"><%= users.filter(u => !u.isDeleted).length %></p>
+            </div>
+            <div class="glass-dark stat-card rounded-2xl p-6 neon-glow">
+                <p class="text-gray-400 text-sm mb-2">Total Captions</p>
+                <p class="text-4xl font-bold text-purple-300"><%= captions.length %></p>
+            </div>
+            <div class="glass-dark stat-card rounded-2xl p-6 neon-glow">
+                <p class="text-gray-400 text-sm mb-2">Recent Audits</p>
+                <p class="text-4xl font-bold text-cyan-300"><%= audits.length %></p>
+            </div>
+        </div>
+
+        <!-- Tabs for Content -->
+        <div class="glass-dark rounded-2xl p-8">
+            <!-- Tab Buttons -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('users')">👥 Users Management</button>
+                <button class="tab-button" onclick="switchTab('captions')">📸 Recent Captions</button>
+                <button class="tab-button" onclick="switchTab('audits')">📋 Audit Logs</button>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div id="users" class="tab-content active">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <% users.forEach(user => { %>
+                    <div class="glass-dark rounded-xl p-6 card-hover neon-glow hover:neon-glow">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-purple-300"><%= user.name %></h3>
+                                <p class="text-sm text-gray-400"><%= user.email %></p>
+                            </div>
+                            <span class="status-badge <%= user.isDeleted ? 'status-deleted' : 'status-active' %>">
+                                <%= user.isDeleted ? '❌ Deleted' : '✓ Active' %>
+                            </span>
+                        </div>
+
+                        <div class="space-y-2 mb-4">
+                            <p class="text-xs text-gray-500">Role: <span class="text-purple-300 font-semibold"><%= user.role %></span></p>
+                            <p class="text-xs text-gray-500">Joined: <span class="text-gray-300"><%= new Date(user.createdAt).toLocaleDateString() %></span></p>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex gap-2">
+                            <% if (user.isDeleted) { %>
+                            <form action="/secure/restore" method="POST" class="flex-1">
+                                <input type="hidden" name="id" value="<%= user._id %>">
+                                <button type="submit" class="btn-green w-full py-2 rounded-lg text-white font-semibold text-sm">
+                                    ↻ Restore
+                                </button>
+                            </form>
+                            <% } else { %>
+                            <form action="/secure/delete" method="POST" class="flex-1" onsubmit="return confirm('Delete this user?');">
+                                <input type="hidden" name="id" value="<%= user._id %>">
+                                <button type="submit" class="btn-red w-full py-2 rounded-lg text-white font-semibold text-sm">
+                                    🗑️ Delete
+                                </button>
+                            </form>
+                            <% } %>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+
+            <!-- Captions Tab -->
+            <div id="captions" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <% captions.forEach(caption => { %>
+                    <div class="glass-dark rounded-xl overflow-hidden card-hover neon-glow group">
+                        <!-- Image -->
+                        <div class="relative w-full h-48 overflow-hidden bg-black/50">
+                            <img src="/<%= caption.image %>" alt="Caption" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-6">
+                            <p class="text-gray-200 text-sm line-clamp-3 mb-3"><%= caption.caption %></p>
+                            <div class="space-y-2 text-xs text-gray-400">
+                                <p>👤 By: <%= caption.userId ? caption.userId.name : 'Unknown' %></p>
+                                <p>📅 <%= new Date(caption.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></p>
+                            </div>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+                <% if (captions.length === 0) { %>
+                    <div class="text-center py-12">
+                        <p class="text-gray-400">No captions yet</p>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- Audit Logs Tab -->
+            <div id="audits" class="tab-content">
+                <div class="space-y-4">
+                    <% audits.forEach(audit => { %>
+                    <div class="glass-dark rounded-lg p-4 hover:bg-purple-500/5 transition-all border-l-2 border-purple-500">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <p class="text-purple-300 font-semibold text-sm mb-1"><%= audit.action %></p>
+                                <div class="text-xs text-gray-400 space-y-1">
+                                    <p>👤 <%= audit.user ? audit.user.name : 'System' %></p>
+                                    <p>🔗 <%= audit.route %></p>
+                                    <p>📍 <%= audit.ip %></p>
+                                </div>
+                            </div>
+                            <div class="text-xs text-gray-500 text-right">
+                                <%= new Date(audit.createdAt).toLocaleString() %>
+                            </div>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+                <% if (audits.length === 0) { %>
+                    <div class="text-center py-12">
+                        <p class="text-gray-400">No audit logs</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-button').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tab).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - NeuroCaption AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0b0b0f;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .glass-dark {
+            background: rgba(15, 15, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .input-glow {
+            background: rgba(30, 30, 46, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .input-glow:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.8);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), inset 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .link-hover {
+            transition: all 0.3s ease;
+        }
+
+        .link-hover:hover {
+            color: #8b5cf6;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-6">
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold gradient-text mb-2">NeuroCaption AI</h1>
+            <p class="text-gray-400">Welcome back to the future</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-dark rounded-2xl p-8">
+            <h2 class="text-2xl font-bold mb-6 text-center">Login to Your Account</h2>
+
+            <% if (locals.error) { %>
+                <div class="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300 text-sm">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/login" method="POST" class="space-y-5">
+                <!-- Email Input -->
+                <div class="relative">
+                    <label class="block text-sm font-semibold text-gray-300 mb-2">Email Address</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        required
+                        placeholder="you@example.com"
+                        class="input-glow w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                    >
+                </div>
+
+                <!-- Password Input -->
+                <div class="relative">
+                    <label class="block text-sm font-semibold text-gray-300 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        name="password" 
+                        required
+                        placeholder="••••••••"
+                        class="input-glow w-full px-4 py-3 rounded-lg text-white placeholder-gray-500"
+                    >
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-neon w-full py-3 rounded-lg font-semibold text-white mt-6 text-lg">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-purple-500/20"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-purple-500/5 text-gray-400">or</span>
+                </div>
+            </div>
+
+            <!-- Sign Up Link -->
+            <p class="text-center text-gray-400">
+                Don't have an account? 
+                <a href="/register" class="text-purple-400 font-semibold link-hover">Sign up here</a>
+            </p>
+        </div>
+
+        <!-- Back Link -->
+        <div class="text-center mt-6">
+            <a href="/" class="text-gray-500 hover:text-purple-400 transition-colors">← Back to home</a>
+        </div>
+    </div>
+</body>
+</html>

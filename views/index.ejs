@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroCaption AI - AI-Powered Caption Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0b0f;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.08) 0%, transparent 50%);
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(34, 211, 238, 0.1);
+        }
+
+        .neon-border {
+            border: 1px solid;
+            border-image: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(34, 211, 238, 0.3)) 1;
+        }
+
+        .glass-dark {
+            background: rgba(15, 15, 23, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .glass-dark-light {
+            background: rgba(30, 30, 46, 0.5);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .btn-neon {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-neon:active {
+            transform: translateY(0);
+        }
+
+        .input-glow {
+            background: rgba(30, 30, 46, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .input-glow:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.8);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), inset 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-dark-light sticky top-0 z-50 border-b border-purple-500/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="text-2xl font-bold gradient-text">NeuroCaption AI</div>
+            </div>
+            
+            <div class="flex gap-3">
+                <a href="/auth/login" class="nav-link font-semibold text-gray-400 hover:text-purple-400">Login</a>
+                <a href="/auth/register" class="nav-link font-semibold text-gray-400 hover:text-purple-400">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] flex items-center justify-center px-6 py-20">
+        <div class="text-center max-w-4xl">
+            <h1 class="text-6xl md:text-7xl font-bold mb-6 leading-tight">
+                AI-Powered <span class="gradient-text">Caption</span> <br> Generator
+            </h1>
+            <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                Transform your images into engaging Instagram captions instantly. Powered by advanced AI and designed for content creators.
+            </p>
+            <div class="flex gap-4 justify-center mb-16">
+                <a href="/auth/register" class="btn-neon px-8 py-3 text-white rounded-lg font-semibold">Get Started Free</a>
+                <a href="#features" class="px-8 py-3 text-purple-400 border border-purple-500/50 rounded-lg hover:border-purple-400 transition-all">Learn More</a>
+            </div>
+            <div class="relative w-full h-64 md:h-96 glass-dark rounded-2xl overflow-hidden neon-glow">
+                <div class="absolute inset-0 bg-gradient-to-b from-purple-500/20 to-transparent"></div>
+                <div class="flex items-center justify-center h-full">
+                    <div class="text-5xl animate-float">✨</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">Powerful Features</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <h3 class="text-xl font-semibold mb-3 text-purple-300">Advanced AI</h3>
+                    <p class="text-gray-400">Cutting-edge AI technology generates stunning, engaging captions in seconds.</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-xl font-semibold mb-3 text-cyan-300">Lightning Fast</h3>
+                    <p class="text-gray-400">Instant caption generation. Upload and create in milliseconds.</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold mb-3 text-purple-300">Secure & Private</h3>
+                    <p class="text-gray-400">JWT authentication keeps your data safe and your account protected.</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">📚</div>
+                    <h3 class="text-xl font-semibold mb-3 text-cyan-300">Caption History</h3>
+                    <p class="text-gray-400">Save and manage all your generated captions in one beautiful dashboard.</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-xl font-semibold mb-3 text-purple-300">Premium UI</h3>
+                    <p class="text-gray-400">Experience a beautiful, modern interface inspired by top AI apps.</p>
+                </div>
+                <div class="glass-dark p-8 rounded-2xl card-hover neon-glow">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold mb-3 text-cyan-300">Responsive</h3>
+                    <p class="text-gray-400">Works seamlessly on desktop, tablet, and mobile devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow" class="py-20 px-6 bg-gradient-to-b from-purple-500/5 to-transparent">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16">How It Works</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">1</div>
+                    <h3 class="font-semibold mb-2">Create Account</h3>
+                    <p class="text-gray-400 text-sm">Sign up in seconds with your email</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">2</div>
+                    <h3 class="font-semibold mb-2">Upload Image</h3>
+                    <p class="text-gray-400 text-sm">Choose or drag your perfect photo</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">3</div>
+                    <h3 class="font-semibold mb-2">AI Generates</h3>
+                    <p class="text-gray-400 text-sm">Our AI creates engaging captions</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">4</div>
+                    <h3 class="font-semibold mb-2">Copy & Share</h3>
+                    <p class="text-gray-400 text-sm">Use it on Instagram instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Transform Your Content?</h2>
+            <p class="text-xl text-gray-400 mb-8">Join thousands of creators using NeuroCaption AI</p>
+            <a href="/auth/register" class="btn-neon px-8 py-4 text-white rounded-lg font-semibold text-lg inline-block">Start Generating Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-purple-500/20 py-8 px-6 text-center text-gray-500 text-sm">
+        <p>&copy; 2024 NeuroCaption AI. Crafted with AI and creativity.</p>
+    </footer>
+</body>
+</html>
